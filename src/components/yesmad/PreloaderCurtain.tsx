@@ -35,6 +35,9 @@ export function PreloaderCurtain({ onComplete }: PreloaderCurtainProps) {
       {!done && (
         <motion.div
           key="preloader"
+          role="status"
+          aria-live="polite"
+          aria-label="Loading YesMad experience"
           initial={{ y: 0 }}
           exit={{
             y: "-100%",
@@ -52,7 +55,7 @@ export function PreloaderCurtain({ onComplete }: PreloaderCurtainProps) {
                 setDone(true);
                 onComplete?.();
               }}
-              className="cursor-pointer transition-colors hover:text-[#fe0000]"
+              className="min-h-[44px] cursor-pointer px-2 transition-colors hover:text-[#fe0000]"
             >
               SKIP SEQUENCE →
             </button>

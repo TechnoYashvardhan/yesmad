@@ -203,14 +203,19 @@ export function IndiaAtlasSection({
                   <g
                     key={beacon.id}
                     transform={`translate(${beacon.mapPoint.x}, ${beacon.mapPoint.y})`}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`${beacon.name} (${beacon.region}), upcoming ${beacon.phase} preview`}
+                    onFocus={() => setHoveredBeacon(beacon)}
+                    onBlur={() => setHoveredBeacon(null)}
                     onMouseEnter={() => {
                       soundEngine.playHoverTick();
                       setHoveredBeacon(beacon);
                     }}
                     onMouseLeave={() => setHoveredBeacon(null)}
-                    className="cursor-pointer"
+                    className="cursor-pointer outline-none"
                   >
-                    <circle r="13" fill="transparent" />
+                    <circle r="18" fill="transparent" />
                     <circle
                       r="4"
                       fill="#ffffff"
@@ -230,17 +235,28 @@ export function IndiaAtlasSection({
                 {/* Flagship Edition 01 Interactive Pins — Each in its Signature Pigment */}
                 {circuits.map((circuit) => {
                   const isActive = circuit.id === activeCircuit.id;
+                  const selectPin = () => {
+                    soundEngine.playRouteFlight();
+                    soundEngine.playCircuitSwitch(circuit.id);
+                    onSelectCircuit(circuit);
+                  };
                   return (
                     <g
                       key={circuit.id}
                       transform={`translate(${circuit.mapPoint.x}, ${circuit.mapPoint.y})`}
+                      tabIndex={0}
+                      role="button"
+                      aria-pressed={isActive}
+                      aria-label={`Select ${circuit.name} (${circuit.code}), ${circuit.region}`}
                       onMouseEnter={() => soundEngine.playHoverTick()}
-                      onClick={() => {
-                        soundEngine.playRouteFlight();
-                        soundEngine.playCircuitSwitch(circuit.id);
-                        onSelectCircuit(circuit);
+                      onClick={selectPin}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          selectPin();
+                        }
                       }}
-                      className="cursor-pointer"
+                      className="cursor-pointer outline-none"
                     >
                       {isActive && (
                         <motion.circle
@@ -257,7 +273,7 @@ export function IndiaAtlasSection({
                           }}
                         />
                       )}
-                      <circle r="18" fill="transparent" />
+                      <circle r="24" fill="transparent" />
                       <circle
                         r={isActive ? 8 : 6}
                         fill={isActive ? circuit.accent.base : "#ffffff"}
@@ -314,16 +330,21 @@ export function IndiaAtlasSection({
           </div>
 
           {/* Right: Live Editorial Dossier Card */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6" aria-live="polite">
             <div className="overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm">
-              {/* Circuit Selector Strip */}
-              <div className="grid grid-cols-4 border-b border-black/10">
+              {/* Circuit Selector Strip (2x2 on mobile for thumb ergonomics) */}
+              <div
+                role="group"
+                aria-label="Select route dossier"
+                className="grid grid-cols-2 border-b border-black/10 sm:grid-cols-4"
+              >
                 {circuits.map((c) => {
                   const active = c.id === activeCircuit.id;
                   return (
                     <button
                       key={c.id}
                       type="button"
+                      aria-pressed={active}
                       onMouseEnter={() => soundEngine.playHoverTick()}
                       onClick={() => {
                         soundEngine.playRouteFlight();
@@ -338,7 +359,7 @@ export function IndiaAtlasSection({
                             }
                           : undefined
                       }
-                      className={`relative cursor-pointer px-3 py-4 text-left transition-colors ${
+                      className={`relative min-h-[52px] cursor-pointer border-b border-r border-black/5 px-4 py-3.5 text-left transition-colors sm:border-b-0 sm:px-3 sm:py-4 ${
                         active
                           ? ""
                           : "bg-white text-[#110c0c] hover:bg-[#faf8f6]"

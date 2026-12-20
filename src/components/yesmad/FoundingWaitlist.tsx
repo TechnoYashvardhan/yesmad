@@ -117,13 +117,18 @@ export function FoundingWaitlist({
               <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-white/75">
                 SELECT PREFERRED LAUNCH CIRCUIT
               </span>
-              <div className="mt-3 flex flex-wrap gap-2.5">
+              <div
+                role="group"
+                aria-label="Select preferred launch circuit"
+                className="mt-3 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap"
+              >
                 {circuits.map((c) => {
                   const selected = c.id === activeCircuit.id;
                   return (
                     <button
                       key={c.id}
                       type="button"
+                      aria-pressed={selected}
                       onMouseEnter={() => soundEngine.playHoverTick()}
                       onClick={() => {
                         soundEngine.playCircuitSwitch(c.id);
@@ -139,7 +144,7 @@ export function FoundingWaitlist({
                           });
                         }
                       }}
-                      className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-all ${
+                      className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-all sm:justify-start ${
                         selected
                           ? "border-white bg-white font-semibold text-[#fe0000] shadow-lg"
                           : "border-white/35 bg-transparent text-white hover:border-white hover:bg-white/10"
@@ -196,6 +201,8 @@ export function FoundingWaitlist({
                       <input
                         id="guest-name"
                         type="text"
+                        autoComplete="name"
+                        aria-invalid={Boolean(error)}
                         value={guestName}
                         onFocus={() => soundEngine.playKeyTap()}
                         onChange={(e) => {
@@ -203,7 +210,7 @@ export function FoundingWaitlist({
                           setGuestName(e.target.value);
                         }}
                         placeholder="e.g. Aarav Singhania"
-                        className="mt-2 w-full rounded-xl border border-black/15 bg-[#faf8f6] px-4 py-3.5 text-sm text-[#110c0c] outline-none transition-colors focus:border-[#fe0000] focus:bg-white"
+                        className="mt-2 min-h-[48px] w-full rounded-xl border border-black/15 bg-[#faf8f6] px-4 py-3.5 text-sm text-[#110c0c] outline-none transition-colors focus:border-[#fe0000] focus:bg-white"
                       />
                     </div>
 
@@ -217,6 +224,8 @@ export function FoundingWaitlist({
                       <input
                         id="guest-email"
                         type="email"
+                        autoComplete="email"
+                        aria-invalid={Boolean(error)}
                         value={email}
                         onFocus={() => soundEngine.playKeyTap()}
                         onChange={(e) => {
@@ -224,19 +233,21 @@ export function FoundingWaitlist({
                           setEmail(e.target.value);
                         }}
                         placeholder="you@domain.com"
-                        className="mt-2 w-full rounded-xl border border-black/15 bg-[#faf8f6] px-4 py-3.5 text-sm text-[#110c0c] outline-none transition-colors focus:border-[#fe0000] focus:bg-white"
+                        className="mt-2 min-h-[48px] w-full rounded-xl border border-black/15 bg-[#faf8f6] px-4 py-3.5 text-sm text-[#110c0c] outline-none transition-colors focus:border-[#fe0000] focus:bg-white"
                       />
                     </div>
 
                     {error && (
-                      <p className="font-mono text-xs text-[#fe0000]">{error}</p>
+                      <p role="alert" className="font-mono text-xs text-[#fe0000]">
+                        {error}
+                      </p>
                     )}
 
                     <div className="pt-2">
                       <Magnetic strength={0.16} className="w-full">
                         <button
                           type="submit"
-                          className="w-full cursor-pointer rounded-full bg-[#fe0000] px-6 py-4 font-mono text-xs font-medium uppercase tracking-[0.22em] text-white shadow-[0_12px_28px_rgba(254,0,0,0.28)] transition-colors hover:bg-[#d40000]"
+                          className="min-h-[48px] w-full cursor-pointer rounded-full bg-[#fe0000] px-6 py-4 font-mono text-xs font-medium uppercase tracking-[0.22em] text-white shadow-[0_12px_28px_rgba(254,0,0,0.28)] transition-colors hover:bg-[#d40000]"
                         >
                           Issue My Founding Pass →
                         </button>
@@ -251,6 +262,8 @@ export function FoundingWaitlist({
               ) : (
                 <motion.div
                   key="issued-pass"
+                  role="status"
+                  aria-live="polite"
                   initial={{ opacity: 0, scale: 0.94, rotateX: 10 }}
                   animate={{ opacity: 1, scale: 1, rotateX: 0 }}
                   exit={{ opacity: 0 }}

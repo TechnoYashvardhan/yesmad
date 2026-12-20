@@ -7,7 +7,7 @@ import { soundEngine } from "@/lib/sound";
 
 export function EditorialFooter() {
   return (
-    <footer className="bg-white pt-16 pb-10 text-[#110c0c]">
+    <footer className="bg-white pt-16 pb-24 text-[#110c0c] lg:pb-10">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         {/* Top Meta Row */}
         <div className="grid grid-cols-1 gap-8 border-b border-black/10 pb-12 md:grid-cols-12">
@@ -22,34 +22,37 @@ export function EditorialFooter() {
           </div>
 
           <div className="grid grid-cols-2 gap-6 font-mono text-[11px] md:col-span-5">
-            <div className="space-y-2">
-              <span className="block text-[9px] uppercase tracking-[0.22em] text-[#6b6363]">
+            <div className="space-y-1">
+              <span className="mb-1.5 block text-[9px] uppercase tracking-[0.22em] text-[#6b6363]">
                 INAUGURAL CIRCUITS
               </span>
-              <a href="#atlas" className="block hover:text-[#fe0000]">
+              <a href="#atlas" className="flex min-h-[36px] items-center hover:text-[#fe0000]">
                 01 · Udaipur (UDR)
               </a>
-              <a href="#atlas" className="block hover:text-[#fe0000]">
+              <a href="#atlas" className="block min-h-[36px] py-1.5 hover:text-[#fe0000]">
                 02 · Leh-Ladakh (IXL)
               </a>
-              <a href="#atlas" className="block hover:text-[#fe0000]">
+              <a href="#atlas" className="block min-h-[36px] py-1.5 hover:text-[#fe0000]">
                 03 · Alleppey (COK)
               </a>
-              <a href="#atlas" className="block hover:text-[#fe0000]">
+              <a href="#atlas" className="block min-h-[36px] py-1.5 hover:text-[#fe0000]">
                 04 · Jaipur (JAI)
               </a>
             </div>
-            <div className="space-y-2">
-              <span className="block text-[9px] uppercase tracking-[0.22em] text-[#6b6363]">
+            <div className="space-y-1">
+              <span className="mb-1.5 block text-[9px] uppercase tracking-[0.22em] text-[#6b6363]">
                 HOUSE
               </span>
-              <a href="#top" className="block hover:text-[#fe0000]">
+              <a href="#top" className="block min-h-[36px] py-1.5 hover:text-[#fe0000]">
                 Atelier Overview
               </a>
-              <a href="#atlas" className="block hover:text-[#fe0000]">
+              <a href="#atlas" className="block min-h-[36px] py-1.5 hover:text-[#fe0000]">
                 Pan-India Atlas
               </a>
-              <a href="#waitlist" className="block hover:text-[#fe0000]">
+              <a href="#gallery" className="block min-h-[36px] py-1.5 hover:text-[#fe0000]">
+                Editorial Plates
+              </a>
+              <a href="#waitlist" className="block min-h-[36px] py-1.5 hover:text-[#fe0000]">
                 Founding Waitlist
               </a>
             </div>

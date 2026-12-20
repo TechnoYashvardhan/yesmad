@@ -11,9 +11,10 @@ import { VelocityTicker } from "./VelocityTicker";
 import { ManifestoScroll } from "./ManifestoScroll";
 import { IndiaAtlasSection } from "./IndiaAtlasSection";
 import { InauguralGallery } from "./InauguralGallery";
+import { FlightCorridorDivider } from "./FlightCorridorDivider";
 import { FoundingWaitlist } from "./FoundingWaitlist";
 import { EditorialFooter } from "./EditorialFooter";
-import { FlightCorridorDivider } from "./FlightCorridorDivider";
+import { MobileDock } from "./MobileDock";
 
 export function YesMadExperience() {
   const [activeCircuit, setActiveCircuit] = useState<IndiaCircuit>(
@@ -34,6 +35,14 @@ export function YesMadExperience() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-white text-[#110c0c]">
+        {/* Accessible Skip Navigation Link */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[1000] focus:rounded-full focus:bg-[#fe0000] focus:px-5 focus:py-3 focus:font-mono focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.18em] focus:text-white focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+
         {/* Preloader Sequence */}
         <PreloaderCurtain />
 
@@ -48,7 +57,7 @@ export function YesMadExperience() {
         <FloatingHeader />
 
         {/* Main Editorial Flow */}
-        <main>
+        <main id="main-content" tabIndex={-1} className="outline-none">
           <HeroStage
             circuits={INDIA_CIRCUITS}
             activeCircuit={activeCircuit}
@@ -75,6 +84,13 @@ export function YesMadExperience() {
         </main>
 
         <EditorialFooter />
+
+        {/* Pocket Concierge Mobile Dock (< lg) */}
+        <MobileDock
+          circuits={INDIA_CIRCUITS}
+          activeCircuit={activeCircuit}
+          onSelectCircuit={setActiveCircuit}
+        />
       </div>
     </MotionConfig>
   );

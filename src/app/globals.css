@@ -48,13 +48,14 @@
     scroll-behavior: smooth;
     background-color: var(--background);
     color: var(--foreground);
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -62,6 +63,11 @@
   ::selection {
     background-color: #fe0000;
     color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #fe0000;
+    outline-offset: 3px;
   }
 }
 
@@ -81,6 +87,15 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #fe0000;
+}
+
+/* Hide scrollbars cleanly for mobile horizontal snap decks */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Tactile museum paper grain */

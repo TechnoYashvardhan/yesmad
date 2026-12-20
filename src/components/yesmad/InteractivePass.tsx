@@ -5,6 +5,7 @@ import Image from "next/image";
 import {
   AnimatePresence,
   motion,
+  PanInfo,
   useMotionTemplate,
   useMotionValue,
   useSpring,
@@ -60,19 +61,34 @@ export function InteractivePass({
     sheenY.set(50);
   };
 
+  const handlePanEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (Math.abs(info.offset.x) < 42) return;
+    const currentIndex = circuits.findIndex((c) => c.id === activeCircuit.id);
+    const nextIndex =
+      info.offset.x < 0
+        ? (currentIndex + 1) % circuits.length
+        : (currentIndex - 1 + circuits.length) % circuits.length;
+    const next = circuits[nextIndex];
+    soundEngine.playPaperWhoosh();
+    soundEngine.playCircuitSwitch(next.id);
+    onSelectCircuit(next);
+  };
+
   return (
     <div className="flex flex-col items-center lg:items-end">
-      {/* 3D Perspective Container */}
+      {/* 3D Perspective + Touch-Swipeable Container */}
       <div className="w-full max-w-[460px] [perspective:1200px]">
         <motion.div
           ref={cardRef}
           onMouseEnter={() => soundEngine.playHoverTick()}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
+          onPanEnd={handlePanEnd}
           style={{
             rotateX: smoothRotateX,
             rotateY: smoothRotateY,
             transformStyle: "preserve-3d",
+            touchAction: "pan-y",
           }}
           className="relative overflow-hidden rounded-3xl border border-black/12 bg-white shadow-[0_32px_80px_-20px_rgba(17,12,12,0.16),0_12px_32px_-12px_rgba(254,0,0,0.12)]"
         >
@@ -264,14 +280,25 @@ export function InteractivePass({
         </motion.div>
       </div>
 
-      {/* Circuit Switcher Tabs */}
-      <div className="mt-4 flex w-full max-w-[460px] flex-wrap items-center justify-between gap-2">
+      {/* Mobile Swipe Hint */}
+      <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b6363] lg:hidden">
+        SWIPE PASS OR TAP CIRCUIT
+      </p>
+
+      {/* Circuit Switcher Tabs (2x2 Grid on Mobile for 44px+ Touch Targets) */}
+      <div
+        role="group"
+        aria-label="Select destination boarding pass"
+        className="mt-3 grid w-full max-w-[460px] grid-cols-2 gap-2 sm:grid-cols-4 lg:mt-4"
+      >
         {circuits.map((circuit) => {
           const isActive = circuit.id === activeCircuit.id;
           return (
             <button
               key={circuit.id}
               type="button"
+              aria-pressed={isActive}
+              aria-label={`Preview ${circuit.name} (${circuit.code}) boarding pass`}
               onMouseEnter={() => soundEngine.playHoverTick()}
               onClick={() => {
                 soundEngine.playPaperWhoosh();
@@ -287,7 +314,7 @@ export function InteractivePass({
                     }
                   : undefined
               }
-              className={`relative flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] transition-all ${
+              className={`relative flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] transition-all ${
                 isActive
                   ? "shadow-sm"
                   : "border-black/12 bg-white text-[#110c0c] hover:border-black/30"

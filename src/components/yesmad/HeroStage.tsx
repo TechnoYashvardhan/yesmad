@@ -24,7 +24,7 @@ export function HeroStage({
   return (
     <section
       id="top"
-      className="editorial-grain relative overflow-hidden border-b border-black/10 bg-white pt-28 pb-16 md:pt-36 md:pb-24"
+      className="editorial-grain relative overflow-hidden border-b border-black/10 bg-white pt-24 pb-14 md:pt-36 md:pb-24"
     >
       {/* 45-Degree Tilted Indian Monument Vector Strips Backdrop */}
       <MonumentBackdrop />
@@ -39,13 +39,13 @@ export function HeroStage({
         <motion.div
           animate={{ backgroundColor: activeCircuit.accent.pill }}
           transition={{ duration: 0.7 }}
-          className="absolute top-24 right-8 h-80 w-80 rounded-full opacity-40 blur-3xl"
+          className="absolute top-24 right-8 h-64 w-64 rounded-full opacity-40 blur-3xl md:h-80 md:w-80"
         />
 
         {/* Animated Sky Flight Arc & Luxury Jetliner */}
         <svg
           viewBox="0 0 1120 320"
-          className="absolute top-16 left-0 w-full opacity-90"
+          className="absolute top-14 -left-[8%] w-[125%] opacity-90 md:top-16 md:left-0 md:w-full"
           fill="none"
         >
           <motion.path
@@ -160,9 +160,9 @@ export function HeroStage({
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.72, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 flex flex-wrap items-center gap-4"
+            className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
           >
-            <Magnetic strength={0.2}>
+            <Magnetic strength={0.2} className="w-full sm:w-auto">
               <a
                 href="#waitlist"
                 onMouseEnter={() => soundEngine.playHoverTick()}
@@ -170,7 +170,7 @@ export function HeroStage({
                   soundEngine.playPaperWhoosh();
                   soundEngine.playClick(600);
                 }}
-                className="group inline-flex items-center gap-3 rounded-full bg-[#fe0000] px-7 py-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-white shadow-[0_14px_34px_rgba(254,0,0,0.28)] transition-all hover:bg-[#d40000]"
+                className="group inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-full bg-[#fe0000] px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.2em] text-white shadow-[0_14px_34px_rgba(254,0,0,0.28)] transition-all hover:bg-[#d40000] sm:w-auto"
               >
                 <span>Request Founding Pass</span>
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -184,7 +184,7 @@ export function HeroStage({
                 soundEngine.playPaperWhoosh();
                 soundEngine.playClick(460);
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-7 py-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#110c0c] transition-colors hover:border-[#fe0000] hover:text-[#fe0000]"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-black/15 bg-white px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#110c0c] transition-colors hover:border-[#fe0000] hover:text-[#fe0000] sm:w-auto"
             >
               <span>Explore India Atlas</span>
             </a>
