@@ -1,10 +1,114 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useSyncExternalStore } from "react";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
+
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 interface VectorProps {
   className?: string;
   accent?: string;
+}
+
+interface Point {
+  x: number;
+  y: number;
+}
+
+interface BezierJetlinerProps {
+  p0: Point;
+  control: Point;
+  p1: Point;
+  duration?: number;
+  loop?: boolean;
+  repeatDelay?: number;
+  scale?: number;
+  accent?: string;
+  fill?: string;
+  flightKey?: string;
+}
+
+/**
+ * Continuous 60/120fps quadratic Bezier jetliner driven by a single MotionValue
+ * `t: 0 -> 1`. Eliminates keyframe segment stutters completely.
+ */
+export function BezierJetliner({
+  p0,
+  control,
+  p1,
+  duration = 7.5,
+  loop = false,
+  repeatDelay = 0.6,
+  scale = 0.72,
+  accent = "#fe0000",
+  fill = "#110c0c",
+  flightKey = "default",
+}: BezierJetlinerProps) {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  );
+  const t = useMotionValue(0);
+
+  useEffect(() => {
+    if (!isClient) return;
+    t.set(0);
+    const controls = animate(t, 1, {
+      duration,
+      ease: loop ? [0.25, 0.08, 0.25, 1] : [0.22, 1, 0.36, 1],
+      repeat: loop ? Infinity : 0,
+      repeatDelay: loop ? repeatDelay : 0,
+    });
+    return () => controls.stop();
+  }, [isClient, t, duration, loop, repeatDelay, flightKey]);
+
+  const x = useTransform(
+    t,
+    (u) =>
+      Math.round(
+        ((1 - u) * (1 - u) * p0.x + 2 * (1 - u) * u * control.x + u * u * p1.x) *
+          100
+      ) / 100
+  );
+  const y = useTransform(
+    t,
+    (u) =>
+      Math.round(
+        ((1 - u) * (1 - u) * p0.y + 2 * (1 - u) * u * control.y + u * u * p1.y) *
+          100
+      ) / 100
+  );
+  const rotate = useTransform(t, (u) => {
+    const dx = 2 * (1 - u) * (control.x - p0.x) + 2 * u * (p1.x - control.x);
+    const dy = 2 * (1 - u) * (control.y - p0.y) + 2 * u * (p1.y - control.y);
+    return Math.round(((Math.atan2(dy, dx) * 180) / Math.PI) * 100) / 100;
+  });
+
+  const opacity = useTransform(
+    t,
+    loop ? [0, 0.08, 0.88, 1] : [0, 0.12, 1],
+    loop ? [0, 1, 1, 0] : [0, 1, 0.96]
+  );
+
+  const dynamicScale = useTransform(
+    t,
+    [0, 0.5, 1],
+    loop ? [0.85, 1.05, 0.9] : [0.8, 1.12, 0.95]
+  );
+
+  if (!isClient) return null;
+
+  return (
+    <motion.g
+      style={{ x, y, rotate, opacity, scale: dynamicScale }}
+      className="will-change-transform"
+    >
+      <JetlinerSvgGroup scale={scale} fill={fill} accent={accent} />
+    </motion.g>
+  );
 }
 
 /** Raw SVG <g> jetliner paths (32x32 centered at 0,0) for embedding directly inside another SVG */
@@ -217,10 +321,10 @@ export function SunChakraVector({
       <circle cx="60" cy="60" r="3.5" fill={accent} />
       {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => {
         const rad = (deg * Math.PI) / 180;
-        const x1 = 60 + Math.cos(rad) * 10;
-        const y1 = 60 + Math.sin(rad) * 10;
-        const x2 = 60 + Math.cos(rad) * 42;
-        const y2 = 60 + Math.sin(rad) * 42;
+        const x1 = Number((60 + Math.cos(rad) * 10).toFixed(2));
+        const y1 = Number((60 + Math.sin(rad) * 10).toFixed(2));
+        const x2 = Number((60 + Math.cos(rad) * 42).toFixed(2));
+        const y2 = Number((60 + Math.sin(rad) * 42).toFixed(2));
         return (
           <line
             key={deg}

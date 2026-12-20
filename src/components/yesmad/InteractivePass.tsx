@@ -159,10 +159,10 @@ export function InteractivePass({
                 <div className="relative h-px flex-1 border-t border-dashed border-black/25">
                   <motion.div
                     key={activeCircuit.id}
-                    initial={{ left: "10%", scale: 0.85 }}
-                    animate={{ left: ["10%", "84%", "50%"], scale: [0.85, 1.08, 1] }}
-                    transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white px-1.5"
+                    initial={{ x: -58, scale: 0.85, opacity: 0 }}
+                    animate={{ x: 0, scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white px-1.5 will-change-transform"
                     style={{ color: "#110c0c" }}
                   >
                     <JetlinerVector

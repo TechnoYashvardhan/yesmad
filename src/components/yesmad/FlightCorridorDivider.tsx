@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { JetlinerVector } from "./MonumentVectors";
 
 /**
  * Scroll-driven horizontal aviation corridor between sections.
- * As the user scrolls, the jetliner glides across the dotted runway leaving a #fe0000 contrail.
+ * Uses a spring-smoothed scroll progress so the jetliner glides like silk.
  */
 export function FlightCorridorDivider() {
   const ref = useRef<HTMLDivElement>(null);
@@ -15,8 +15,14 @@ export function FlightCorridorDivider() {
     offset: ["start 0.95", "end 0.15"],
   });
 
-  const left = useTransform(scrollYProgress, [0, 1], ["6%", "92%"]);
-  const trailWidth = useTransform(scrollYProgress, [0, 1], ["6%", "92%"]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 22,
+    mass: 0.3,
+  });
+
+  const left = useTransform(smoothProgress, [0, 1], ["6%", "92%"]);
+  const trailWidth = useTransform(smoothProgress, [0, 1], ["6%", "92%"]);
 
   return (
     <div
@@ -30,17 +36,14 @@ export function FlightCorridorDivider() {
         </span>
 
         <div className="relative flex h-6 flex-1 items-center">
-          {/* Dashed flight track */}
           <div className="h-px w-full border-t border-dashed border-black/20" />
-          {/* Active crimson contrail */}
           <motion.div
             style={{ width: trailWidth }}
             className="absolute left-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#fe0000]/65 to-[#fe0000]"
           />
-          {/* Scroll-driven Jetliner */}
           <motion.div
             style={{ left }}
-            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-[#110c0c]"
+            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-[#110c0c] will-change-transform"
           >
             <JetlinerVector className="h-5 w-5 drop-shadow-sm" accent="#fe0000" />
           </motion.div>

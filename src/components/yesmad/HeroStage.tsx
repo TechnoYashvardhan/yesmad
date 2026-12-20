@@ -8,7 +8,7 @@ import { IndiaCircuit } from "@/data/circuits";
 import { soundEngine } from "@/lib/sound";
 import { InteractivePass } from "./InteractivePass";
 import { MonumentBackdrop } from "./MonumentBackdrop";
-import { JetlinerSvgGroup } from "./MonumentVectors";
+import { BezierJetliner } from "./MonumentVectors";
 
 interface HeroStageProps {
   circuits: IndiaCircuit[];
@@ -21,20 +21,6 @@ export function HeroStage({
   activeCircuit,
   onSelectCircuit,
 }: HeroStageProps) {
-  // Sample a sweeping diagonal sky flight curve for the Hero ambient airliner
-  const skySamples = Array.from({ length: 16 }, (_, i) => {
-    const t = i / 15;
-    const p0 = { x: 60, y: 260 };
-    const c = { x: 520, y: 70 };
-    const p1 = { x: 1080, y: 40 };
-    const x = (1 - t) * (1 - t) * p0.x + 2 * (1 - t) * t * c.x + t * t * p1.x;
-    const y = (1 - t) * (1 - t) * p0.y + 2 * (1 - t) * t * c.y + t * t * p1.y;
-    const dx = 2 * (1 - t) * (c.x - p0.x) + 2 * t * (p1.x - c.x);
-    const dy = 2 * (1 - t) * (c.y - p0.y) + 2 * t * (p1.y - c.y);
-    const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
-    return { x, y, angle };
-  });
-
   return (
     <section
       id="top"
@@ -71,28 +57,17 @@ export function HeroStage({
             animate={{ strokeDashoffset: [24, 0] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
           />
-          <motion.g
-            initial={{
-              x: skySamples[0].x,
-              y: skySamples[0].y,
-              rotate: skySamples[0].angle,
-              opacity: 0,
-            }}
-            animate={{
-              x: skySamples.map((p) => p.x),
-              y: skySamples.map((p) => p.y),
-              rotate: skySamples.map((p) => p.angle),
-              opacity: [0, 1, 1, 1, 0],
-            }}
-            transition={{
-              duration: 9,
-              repeat: Infinity,
-              repeatDelay: 2,
-              ease: "easeInOut",
-            }}
-          >
-            <JetlinerSvgGroup scale={0.75} fill="#110c0c" accent="#fe0000" />
-          </motion.g>
+          <BezierJetliner
+            p0={{ x: 60, y: 260 }}
+            control={{ x: 520, y: 70 }}
+            p1={{ x: 1080, y: 40 }}
+            duration={7.5}
+            loop
+            repeatDelay={0.6}
+            scale={0.75}
+            fill="#110c0c"
+            accent="#fe0000"
+          />
         </svg>
       </div>
 
