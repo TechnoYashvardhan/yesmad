@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowUp } from "lucide-react";
 import { Magnetic } from "@/components/motion-plus";
 import { soundEngine } from "@/lib/sound";
+import { YesMadLogo } from "./YesMadLogo";
 
 export function EditorialFooter() {
   return (
@@ -12,9 +13,12 @@ export function EditorialFooter() {
         {/* Top Meta Row */}
         <div className="grid grid-cols-1 gap-8 border-b border-black/10 pb-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-serif text-xl italic text-[#fe0000]">
-              The Art of Travelling
-            </p>
+            <div className="flex items-center gap-3">
+              <YesMadLogo variant="crimson-badge" className="h-9 w-9 shrink-0" />
+              <p className="font-serif text-xl italic text-[#fe0000]">
+                The Art of Travelling
+              </p>
+            </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#6b6363]">
               A pan-India luxury travel &amp; collectible ticketing atelier.
               Opening inaugural passages across Rajasthan, Ladakh, and Kerala.

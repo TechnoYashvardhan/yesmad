@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { AnimateNumber, Magnetic } from "@/components/motion-plus";
 import { soundEngine } from "@/lib/sound";
+import { YesMadLogo } from "./YesMadLogo";
 
 const LAUNCH_ISO = "2027-03-01T00:00:00+05:30";
 
@@ -54,13 +55,8 @@ export function FloatingHeader() {
           onClick={() => soundEngine.playClick(520)}
           className="group flex items-center gap-3"
         >
-          <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-[#fe0000]/30 bg-white transition-transform duration-500 group-hover:rotate-90">
-            <svg viewBox="0 0 32 32" className="h-5 w-5">
-              <path
-                d="M16 3 L19 13 L29 16 L19 19 L16 29 L13 19 L3 16 L13 13 Z"
-                fill="#fe0000"
-              />
-            </svg>
+          <span className="relative flex h-9 w-9 items-center justify-center transition-transform duration-500 group-hover:scale-105">
+            <YesMadLogo variant="seal" className="h-9 w-9" />
           </span>
           <div className="flex flex-col leading-none">
             <span className="font-display text-base font-extrabold tracking-[0.2em] text-[#110c0c]">

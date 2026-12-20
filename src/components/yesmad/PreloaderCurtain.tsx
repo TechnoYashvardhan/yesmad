@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { AnimateNumber } from "@/components/motion-plus";
 import { soundEngine } from "@/lib/sound";
+import { YesMadLogo } from "./YesMadLogo";
 
 interface PreloaderCurtainProps {
   onComplete?: () => void;
@@ -61,48 +62,27 @@ export function PreloaderCurtain({ onComplete }: PreloaderCurtainProps) {
             </button>
           </div>
 
-          {/* Center geometric compass-lotus emblem */}
+          {/* Center engineered Golden-Ratio Y-Wing emblem */}
           <div className="flex flex-col items-center justify-center gap-6">
             <div className="relative flex h-28 w-28 items-center justify-center">
               <motion.svg
                 viewBox="0 0 120 120"
-                className="h-full w-full"
+                className="absolute inset-0 h-full w-full"
                 animate={{ rotate: 360 }}
-                transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
               >
-                <motion.circle
+                <circle
                   cx="60"
                   cy="60"
-                  r="52"
+                  r="56"
                   fill="none"
                   stroke="#fe0000"
-                  strokeWidth="1.2"
-                  strokeDasharray="4 6"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 0.5 }}
-                />
-                <motion.circle
-                  cx="60"
-                  cy="60"
-                  r="42"
-                  fill="none"
-                  stroke="#110c0c"
+                  strokeOpacity="0.35"
                   strokeWidth="1"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
-                />
-                <motion.path
-                  d="M60 8 L68 52 L112 60 L68 68 L60 112 L52 68 L8 60 L52 52 Z"
-                  fill="none"
-                  stroke="#fe0000"
-                  strokeWidth="1.6"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                  strokeDasharray="3 6"
                 />
               </motion.svg>
-              <span className="absolute h-2.5 w-2.5 rounded-full bg-[#fe0000]" />
+              <YesMadLogo variant="seal" animated className="relative h-20 w-20" />
             </div>
 
             <div className="text-center">
