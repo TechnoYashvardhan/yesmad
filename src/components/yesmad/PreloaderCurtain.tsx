@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Volume2 } from "lucide-react";
 import { AnimateNumber } from "@/components/motion-plus";
 import { soundEngine } from "@/lib/sound";
 
@@ -46,30 +45,17 @@ export function PreloaderCurtain({ onComplete }: PreloaderCurtainProps) {
           {/* Top hairline meta */}
           <div className="flex items-center justify-between border-b border-black/10 pb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-[#6b6363]">
             <span>YESMAD · INAUGURAL EDITION</span>
-            <div className="flex items-center gap-4">
-              <button
-                type="button"
-                onClick={() => {
-                  soundEngine.setEnabled(true);
-                  setDone(true);
-                  onComplete?.();
-                }}
-                className="inline-flex cursor-pointer items-center gap-1.5 text-[#fe0000] transition-opacity hover:opacity-80"
-              >
-                <Volume2 className="h-3.5 w-3.5" />
-                <span>ENTER WITH SOUND</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setDone(true);
-                  onComplete?.();
-                }}
-                className="cursor-pointer transition-colors hover:text-[#fe0000]"
-              >
-                SKIP →
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playPaperWhoosh();
+                setDone(true);
+                onComplete?.();
+              }}
+              className="cursor-pointer transition-colors hover:text-[#fe0000]"
+            >
+              SKIP SEQUENCE →
+            </button>
           </div>
 
           {/* Center geometric compass-lotus emblem */}

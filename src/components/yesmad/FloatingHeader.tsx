@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { VolumeX } from "lucide-react";
 import { AnimateNumber, Magnetic } from "@/components/motion-plus";
 import { soundEngine } from "@/lib/sound";
 
@@ -16,7 +15,6 @@ interface Countdown {
 }
 
 export function FloatingHeader() {
-  const [soundOn, setSoundOn] = useState(false);
   const [countdown, setCountdown] = useState<Countdown>({
     days: 73,
     hours: 0,
@@ -25,7 +23,6 @@ export function FloatingHeader() {
   });
 
   useEffect(() => {
-    const unsubscribe = soundEngine.subscribe(setSoundOn);
     const target = new Date(LAUNCH_ISO).getTime();
 
     const update = () => {
@@ -39,17 +36,8 @@ export function FloatingHeader() {
 
     update();
     const timer = setInterval(update, 1000);
-    return () => {
-      unsubscribe();
-      clearInterval(timer);
-    };
+    return () => clearInterval(timer);
   }, []);
-
-  const toggleSound = () => {
-    const next = !soundOn;
-    setSoundOn(next);
-    soundEngine.setEnabled(next);
-  };
 
   return (
     <motion.header
@@ -62,6 +50,7 @@ export function FloatingHeader() {
         {/* Brand Identity */}
         <a
           href="#top"
+          onMouseEnter={() => soundEngine.playHoverTick()}
           onClick={() => soundEngine.playClick(520)}
           className="group flex items-center gap-3"
         >
@@ -120,49 +109,17 @@ export function FloatingHeader() {
           </div>
         </div>
 
-        {/* Actions */}
-        <div className="flex items-center gap-3 md:gap-4">
-          <button
-            type="button"
-            onClick={toggleSound}
-            onMouseEnter={() => soundEngine.playHoverTick()}
-            aria-label={soundOn ? "Mute interface sound" : "Enable interface sound"}
-            className={`flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors ${
-              soundOn
-                ? "border-[#fe0000]/40 bg-[#fe0000]/[0.06] text-[#fe0000]"
-                : "border-black/10 text-[#110c0c] hover:border-[#fe0000] hover:text-[#fe0000]"
-            }`}
-          >
-            {soundOn ? (
-              <span className="flex h-3.5 items-end gap-[2px]" aria-hidden="true">
-                {[0.1, 0.25, 0.15, 0.3].map((delay, idx) => (
-                  <motion.span
-                    key={idx}
-                    className="w-[2px] rounded-full bg-[#fe0000]"
-                    animate={{ height: ["4px", "12px", "6px", "13px", "4px"] }}
-                    transition={{
-                      duration: 0.9,
-                      repeat: Infinity,
-                      delay,
-                      ease: "easeInOut",
-                    }}
-                  />
-                ))}
-              </span>
-            ) : (
-              <VolumeX className="h-3.5 w-3.5 text-[#6b6363]" />
-            )}
-            <span className="hidden sm:inline">
-              {soundOn ? "SOUND ON" : "SOUND OFF"}
-            </span>
-          </button>
-
+        {/* Primary Action */}
+        <div className="flex items-center">
           <Magnetic strength={0.2}>
             <a
               href="#waitlist"
               onMouseEnter={() => soundEngine.playHoverTick()}
-              onClick={() => soundEngine.playClick(620)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#fe0000] px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-white shadow-[0_8px_24px_rgba(254,0,0,0.24)] transition-colors hover:bg-[#d40000]"
+              onClick={() => {
+                soundEngine.playPaperWhoosh();
+                soundEngine.playClick(620);
+              }}
+              className="inline-flex items-center gap-2 rounded-full bg-[#fe0000] px-5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-white shadow-[0_8px_24px_rgba(254,0,0,0.24)] transition-colors hover:bg-[#d40000]"
             >
               <span>CLAIM PASS</span>
             </a>

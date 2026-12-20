@@ -1,32 +1,41 @@
 /**
  * YesMad Atelier Web Audio Foley & Acoustic Synthesizer.
- * Zero external audio assets (0ms latency). Synthesizes subtle mechanical ticks,
- * silk paper whooshes, regional Indian tonal stamps, and First-Class chimes.
- * Strictly user-opted-in (muted by default until toggled or unlocked via gesture).
+ * Always enabled by default; arms AudioContext cleanly on the user's first
+ * pointer/keyboard gesture (capture phase) so the very first click plays SFX
+ * with zero browser autoplay warnings.
  */
-type SoundListener = (enabled: boolean) => void;
-
 class SoundEngine {
   private ctx: AudioContext | null = null;
   private noiseBuffer: AudioBuffer | null = null;
-  private listeners = new Set<SoundListener>();
   private lastHoverAt = 0;
   private lastKeyAt = 0;
-  public enabled = false;
+  private armed = false;
+  private unlocked = false;
+  public enabled = true;
 
-  public subscribe(listener: SoundListener): () => void {
-    this.listeners.add(listener);
-    return () => {
-      this.listeners.delete(listener);
+  private armListeners() {
+    if (this.armed || typeof window === "undefined") return;
+    this.armed = true;
+
+    const unlock = () => {
+      this.unlocked = true;
+      const ctx = this.getOrCreateContext();
+      if (ctx && ctx.state === "suspended") {
+        ctx.resume().catch(() => {});
+      }
+      window.removeEventListener("pointerdown", unlock, true);
+      window.removeEventListener("keydown", unlock, true);
+      window.removeEventListener("click", unlock, true);
     };
+
+    // Capture phase ensures AudioContext unlocks BEFORE React onClick handlers fire
+    window.addEventListener("pointerdown", unlock, { capture: true, passive: true });
+    window.addEventListener("keydown", unlock, { capture: true, passive: true });
+    window.addEventListener("click", unlock, { capture: true, passive: true });
   }
 
-  private notify() {
-    this.listeners.forEach((fn) => fn(this.enabled));
-  }
-
-  private ensureContext(): AudioContext | null {
-    if (typeof window === "undefined" || !this.enabled) return null;
+  private getOrCreateContext(): AudioContext | null {
+    if (typeof window === "undefined") return null;
     if (!this.ctx) {
       const AudioCtx =
         window.AudioContext ||
@@ -36,10 +45,23 @@ class SoundEngine {
         this.ctx = new AudioCtx();
       }
     }
-    if (this.ctx?.state === "suspended") {
-      this.ctx.resume().catch(() => {});
-    }
     return this.ctx;
+  }
+
+  private ensureContext(): AudioContext | null {
+    if (typeof window === "undefined" || !this.enabled) return null;
+    this.armListeners();
+    if (!this.unlocked) return null;
+
+    const ctx = this.getOrCreateContext();
+    if (ctx?.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  public init() {
+    this.armListeners();
   }
 
   private getNoiseBuffer(ctx: AudioContext): AudioBuffer {
@@ -54,15 +76,6 @@ class SoundEngine {
     }
     this.noiseBuffer = buffer;
     return buffer;
-  }
-
-  public setEnabled(next: boolean) {
-    this.enabled = next;
-    this.notify();
-    if (next) {
-      this.playPaperWhoosh();
-      this.playClick(587.33);
-    }
   }
 
   /** Ultra-subtle 14ms Swiss watch detent for pointer hover over interactive cards/buttons */
@@ -154,7 +167,6 @@ class SoundEngine {
     const now = ctx.currentTime;
 
     if (circuitId === "udaipur") {
-      // Warm santoor-inspired D-major shimmer
       const freqs = [293.66, 440, 739.99];
       freqs.forEach((f, i) => {
         const t = now + i * 0.032;
@@ -174,7 +186,6 @@ class SoundEngine {
     }
 
     if (circuitId === "ladakh") {
-      // Pure Tibetan singing bowl bell partials
       [880, 1323.5].forEach((f, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -192,7 +203,6 @@ class SoundEngine {
     }
 
     if (circuitId === "kerala") {
-      // Liquid water-drop marimba glide
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
@@ -208,7 +218,6 @@ class SoundEngine {
       return;
     }
 
-    // Jaipur & fallback: crisp sandstone tap + chordal fifth
     [392, 587.33].forEach((f, i) => {
       const t = now + i * 0.04;
       const osc = ctx.createOscillator();
@@ -303,7 +312,6 @@ class SoundEngine {
 
     const now = ctx.currentTime;
 
-    // Stage 1: Crisp perforated stamp thud
     const thud = ctx.createOscillator();
     const thudGain = ctx.createGain();
     thud.type = "sine";
@@ -317,7 +325,6 @@ class SoundEngine {
     thud.start(now);
     thud.stop(now + 0.12);
 
-    // Stage 2: First-Class major-9th arpeggio
     const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
     notes.forEach((note, idx) => {
       const t = now + 0.065 + idx * 0.062;

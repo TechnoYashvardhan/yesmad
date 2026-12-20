@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
 import { INDIA_CIRCUITS, IndiaCircuit } from "@/data/circuits";
+import { soundEngine } from "@/lib/sound";
 import { PreloaderCurtain } from "./PreloaderCurtain";
 import { FloatingHeader } from "./FloatingHeader";
 import { HeroStage } from "./HeroStage";
@@ -12,12 +13,15 @@ import { IndiaAtlasSection } from "./IndiaAtlasSection";
 import { InauguralGallery } from "./InauguralGallery";
 import { FoundingWaitlist } from "./FoundingWaitlist";
 import { EditorialFooter } from "./EditorialFooter";
-import { SoundPrompt } from "./SoundPrompt";
 
 export function YesMadExperience() {
   const [activeCircuit, setActiveCircuit] = useState<IndiaCircuit>(
     INDIA_CIRCUITS[0]
   );
+
+  useEffect(() => {
+    soundEngine.init();
+  }, []);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -69,7 +73,6 @@ export function YesMadExperience() {
         </main>
 
         <EditorialFooter />
-        <SoundPrompt />
       </div>
     </MotionConfig>
   );
