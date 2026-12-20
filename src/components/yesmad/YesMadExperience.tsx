@@ -12,6 +12,7 @@ import { IndiaAtlasSection } from "./IndiaAtlasSection";
 import { InauguralGallery } from "./InauguralGallery";
 import { FoundingWaitlist } from "./FoundingWaitlist";
 import { EditorialFooter } from "./EditorialFooter";
+import { SoundPrompt } from "./SoundPrompt";
 
 export function YesMadExperience() {
   const [activeCircuit, setActiveCircuit] = useState<IndiaCircuit>(
@@ -68,6 +69,7 @@ export function YesMadExperience() {
         </main>
 
         <EditorialFooter />
+        <SoundPrompt />
       </div>
     </MotionConfig>
   );

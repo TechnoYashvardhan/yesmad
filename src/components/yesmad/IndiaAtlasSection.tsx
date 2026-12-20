@@ -127,7 +127,8 @@ export function IndiaAtlasSection({
                         strokeLinejoin="round"
                         onClick={() => {
                           if (circuitMatch) {
-                            soundEngine.playClick(530);
+                            soundEngine.playRouteFlight();
+                            soundEngine.playCircuitSwitch(circuitMatch.id);
                             onSelectCircuit(circuitMatch);
                           }
                         }}
@@ -183,7 +184,10 @@ export function IndiaAtlasSection({
                   <g
                     key={beacon.id}
                     transform={`translate(${beacon.mapPoint.x}, ${beacon.mapPoint.y})`}
-                    onMouseEnter={() => setHoveredBeacon(beacon)}
+                    onMouseEnter={() => {
+                      soundEngine.playHoverTick();
+                      setHoveredBeacon(beacon);
+                    }}
                     onMouseLeave={() => setHoveredBeacon(null)}
                     className="cursor-pointer"
                   >
@@ -211,8 +215,10 @@ export function IndiaAtlasSection({
                     <g
                       key={circuit.id}
                       transform={`translate(${circuit.mapPoint.x}, ${circuit.mapPoint.y})`}
+                      onMouseEnter={() => soundEngine.playHoverTick()}
                       onClick={() => {
-                        soundEngine.playClick(530);
+                        soundEngine.playRouteFlight();
+                        soundEngine.playCircuitSwitch(circuit.id);
                         onSelectCircuit(circuit);
                       }}
                       className="cursor-pointer"
@@ -299,8 +305,10 @@ export function IndiaAtlasSection({
                     <button
                       key={c.id}
                       type="button"
+                      onMouseEnter={() => soundEngine.playHoverTick()}
                       onClick={() => {
-                        soundEngine.playClick(500);
+                        soundEngine.playRouteFlight();
+                        soundEngine.playCircuitSwitch(c.id);
                         onSelectCircuit(c);
                       }}
                       style={

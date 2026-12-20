@@ -65,8 +65,10 @@ export function InauguralGallery({
                 <div
                   role="button"
                   tabIndex={0}
+                  onMouseEnter={() => soundEngine.playHoverTick()}
                   onClick={() => {
-                    soundEngine.playClick(540);
+                    soundEngine.playPaperWhoosh();
+                    soundEngine.playCircuitSwitch(circuit.id);
                     onSelectCircuit(circuit);
                     const el = document.getElementById("waitlist");
                     el?.scrollIntoView({ behavior: "smooth" });

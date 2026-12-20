@@ -46,10 +46,12 @@ export function FoundingWaitlist({
     const trimmedEmail = email.trim();
 
     if (trimmedName.length < 2) {
+      soundEngine.playError();
       setError("Please enter your full name for your boarding pass.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      soundEngine.playError();
       setError("Please enter a valid email address.");
       return;
     }
@@ -68,7 +70,7 @@ export function FoundingWaitlist({
     if (!issuedPass) return;
     navigator.clipboard?.writeText(issuedPass.serial).catch(() => {});
     setCopied(true);
-    soundEngine.playClick(660);
+    soundEngine.playCopy();
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -122,8 +124,9 @@ export function FoundingWaitlist({
                     <button
                       key={c.id}
                       type="button"
+                      onMouseEnter={() => soundEngine.playHoverTick()}
                       onClick={() => {
-                        soundEngine.playClick(510);
+                        soundEngine.playCircuitSwitch(c.id);
                         onSelectCircuit(c);
                         if (issuedPass) {
                           setIssuedPass({
@@ -194,7 +197,11 @@ export function FoundingWaitlist({
                         id="guest-name"
                         type="text"
                         value={guestName}
-                        onChange={(e) => setGuestName(e.target.value)}
+                        onFocus={() => soundEngine.playKeyTap()}
+                        onChange={(e) => {
+                          soundEngine.playKeyTap();
+                          setGuestName(e.target.value);
+                        }}
                         placeholder="e.g. Aarav Singhania"
                         className="mt-2 w-full rounded-xl border border-black/15 bg-[#faf8f6] px-4 py-3.5 text-sm text-[#110c0c] outline-none transition-colors focus:border-[#fe0000] focus:bg-white"
                       />
@@ -211,7 +218,11 @@ export function FoundingWaitlist({
                         id="guest-email"
                         type="email"
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onFocus={() => soundEngine.playKeyTap()}
+                        onChange={(e) => {
+                          soundEngine.playKeyTap();
+                          setEmail(e.target.value);
+                        }}
                         placeholder="you@domain.com"
                         className="mt-2 w-full rounded-xl border border-black/15 bg-[#faf8f6] px-4 py-3.5 text-sm text-[#110c0c] outline-none transition-colors focus:border-[#fe0000] focus:bg-white"
                       />

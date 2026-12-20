@@ -65,6 +65,7 @@ export function InteractivePass({
       <div className="w-full max-w-[460px] [perspective:1200px]">
         <motion.div
           ref={cardRef}
+          onMouseEnter={() => soundEngine.playHoverTick()}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           style={{
@@ -241,7 +242,11 @@ export function InteractivePass({
             </div>
             <a
               href="#atlas"
-              onClick={() => soundEngine.playClick(580)}
+              onMouseEnter={() => soundEngine.playHoverTick()}
+              onClick={() => {
+                soundEngine.playPaperWhoosh();
+                soundEngine.playClick(580);
+              }}
               className="inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] transition-transform hover:translate-x-0.5"
               style={{
                 backgroundColor: activeCircuit.accent.pill,
@@ -263,8 +268,10 @@ export function InteractivePass({
             <button
               key={circuit.id}
               type="button"
+              onMouseEnter={() => soundEngine.playHoverTick()}
               onClick={() => {
-                soundEngine.playClick(490);
+                soundEngine.playPaperWhoosh();
+                soundEngine.playCircuitSwitch(circuit.id);
                 onSelectCircuit(circuit);
               }}
               style={

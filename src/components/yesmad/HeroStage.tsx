@@ -131,7 +131,11 @@ export function HeroStage({
             <Magnetic strength={0.2}>
               <a
                 href="#waitlist"
-                onClick={() => soundEngine.playClick(600)}
+                onMouseEnter={() => soundEngine.playHoverTick()}
+                onClick={() => {
+                  soundEngine.playPaperWhoosh();
+                  soundEngine.playClick(600);
+                }}
                 className="group inline-flex items-center gap-3 rounded-full bg-[#fe0000] px-7 py-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-white shadow-[0_14px_34px_rgba(254,0,0,0.28)] transition-all hover:bg-[#d40000]"
               >
                 <span>Request Founding Pass</span>
@@ -141,7 +145,11 @@ export function HeroStage({
 
             <a
               href="#atlas"
-              onClick={() => soundEngine.playClick(460)}
+              onMouseEnter={() => soundEngine.playHoverTick()}
+              onClick={() => {
+                soundEngine.playPaperWhoosh();
+                soundEngine.playClick(460);
+              }}
               className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-7 py-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#110c0c] transition-colors hover:border-[#fe0000] hover:text-[#fe0000]"
             >
               <span>Explore India Atlas</span>

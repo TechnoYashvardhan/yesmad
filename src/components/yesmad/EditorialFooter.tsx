@@ -59,7 +59,8 @@ export function EditorialFooter() {
             <Magnetic strength={0.25}>
               <a
                 href="#top"
-                onClick={() => soundEngine.playClick(580)}
+                onMouseEnter={() => soundEngine.playHoverTick()}
+                onClick={() => soundEngine.playScrollTop()}
                 aria-label="Back to top"
                 className="flex h-12 w-12 items-center justify-center rounded-full border border-black/15 text-[#110c0c] transition-colors hover:border-[#fe0000] hover:bg-[#fe0000] hover:text-white"
               >
