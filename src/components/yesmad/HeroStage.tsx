@@ -7,6 +7,8 @@ import { Magnetic, SplitText } from "@/components/motion-plus";
 import { IndiaCircuit } from "@/data/circuits";
 import { soundEngine } from "@/lib/sound";
 import { InteractivePass } from "./InteractivePass";
+import { MonumentBackdrop } from "./MonumentBackdrop";
+import { JetlinerSvgGroup } from "./MonumentVectors";
 
 interface HeroStageProps {
   circuits: IndiaCircuit[];
@@ -19,12 +21,29 @@ export function HeroStage({
   activeCircuit,
   onSelectCircuit,
 }: HeroStageProps) {
+  // Sample a sweeping diagonal sky flight curve for the Hero ambient airliner
+  const skySamples = Array.from({ length: 16 }, (_, i) => {
+    const t = i / 15;
+    const p0 = { x: 60, y: 260 };
+    const c = { x: 520, y: 70 };
+    const p1 = { x: 1080, y: 40 };
+    const x = (1 - t) * (1 - t) * p0.x + 2 * (1 - t) * t * c.x + t * t * p1.x;
+    const y = (1 - t) * (1 - t) * p0.y + 2 * (1 - t) * t * c.y + t * t * p1.y;
+    const dx = 2 * (1 - t) * (c.x - p0.x) + 2 * t * (p1.x - c.x);
+    const dy = 2 * (1 - t) * (c.y - p0.y) + 2 * t * (p1.y - c.y);
+    const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+    return { x, y, angle };
+  });
+
   return (
     <section
       id="top"
       className="editorial-grain relative overflow-hidden border-b border-black/10 bg-white pt-28 pb-16 md:pt-36 md:pb-24"
     >
-      {/* Subtle architectural Swiss hairline guides + active circuit ambient tint */}
+      {/* 45-Degree Tilted Indian Monument Vector Strips Backdrop */}
+      <MonumentBackdrop />
+
+      {/* Subtle architectural Swiss hairline guides + active circuit ambient tint + Hero Sky Jetliner */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 mx-auto max-w-[1440px]"
@@ -34,8 +53,47 @@ export function HeroStage({
         <motion.div
           animate={{ backgroundColor: activeCircuit.accent.pill }}
           transition={{ duration: 0.7 }}
-          className="absolute top-24 right-8 h-80 w-80 rounded-full opacity-45 blur-3xl"
+          className="absolute top-24 right-8 h-80 w-80 rounded-full opacity-40 blur-3xl"
         />
+
+        {/* Animated Sky Flight Arc & Luxury Jetliner */}
+        <svg
+          viewBox="0 0 1120 320"
+          className="absolute top-16 left-0 w-full opacity-90"
+          fill="none"
+        >
+          <motion.path
+            d="M 60 260 Q 520 70 1080 40"
+            stroke="#fe0000"
+            strokeOpacity="0.3"
+            strokeWidth="1.4"
+            strokeDasharray="5 7"
+            animate={{ strokeDashoffset: [24, 0] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
+          />
+          <motion.g
+            initial={{
+              x: skySamples[0].x,
+              y: skySamples[0].y,
+              rotate: skySamples[0].angle,
+              opacity: 0,
+            }}
+            animate={{
+              x: skySamples.map((p) => p.x),
+              y: skySamples.map((p) => p.y),
+              rotate: skySamples.map((p) => p.angle),
+              opacity: [0, 1, 1, 1, 0],
+            }}
+            transition={{
+              duration: 9,
+              repeat: Infinity,
+              repeatDelay: 2,
+              ease: "easeInOut",
+            }}
+          >
+            <JetlinerSvgGroup scale={0.75} fill="#110c0c" accent="#fe0000" />
+          </motion.g>
+        </svg>
       </div>
 
       <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 md:px-10 lg:grid-cols-12 lg:gap-10">
@@ -84,9 +142,10 @@ export function HeroStage({
             transition={{ duration: 0.75, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
             className="mt-7 max-w-xl text-base leading-relaxed text-[#5c5454] md:text-lg"
           >
-            A new luxury ticketing house across India’s most extraordinary
-            sanctuaries—from silent Himalayan ridges to floating marble palaces.
-            Every journey issued as a numbered collector’s passage.
+            A new luxury flight &amp; passage ticketing house across India’s
+            most extraordinary sanctuaries—from silent Himalayan ridges to
+            floating marble palaces. Every ticket issued as a numbered
+            collector’s artifact.
           </motion.p>
 
           {/* Bespoke Editorial Pre-Launch Dispatch Strip */}

@@ -16,6 +16,7 @@ import {
   SECONDARY_BEACONS,
 } from "@/data/circuits";
 import { soundEngine } from "@/lib/sound";
+import { JetlinerSvgGroup } from "./MonumentVectors";
 
 interface IndiaAtlasSectionProps {
   circuits: IndiaCircuit[];
@@ -37,6 +38,21 @@ export function IndiaAtlasSection({
     const my = Math.min(HUB_POINT.y, target.y) - 42;
     return `M ${HUB_POINT.x} ${HUB_POINT.y} Q ${mx} ${my} ${target.x} ${target.y}`;
   };
+
+  // Sample exact points & tangent angles along the active quadratic flight curve
+  const flightSamples = Array.from({ length: 18 }, (_, i) => {
+    const t = i / 17;
+    const p0 = HUB_POINT;
+    const p1 = activeCircuit.mapPoint;
+    const cx = (p0.x + p1.x) / 2;
+    const cy = Math.min(p0.y, p1.y) - 42;
+    const x = (1 - t) * (1 - t) * p0.x + 2 * (1 - t) * t * cx + t * t * p1.x;
+    const y = (1 - t) * (1 - t) * p0.y + 2 * (1 - t) * t * cy + t * t * p1.y;
+    const dx = 2 * (1 - t) * (cx - p0.x) + 2 * t * (p1.x - cx);
+    const dy = 2 * (1 - t) * (cy - p0.y) + 2 * t * (p1.y - cy);
+    const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+    return { x, y, angle };
+  });
 
   return (
     <section
@@ -164,8 +180,34 @@ export function IndiaAtlasSection({
                   strokeLinecap="round"
                   initial={{ pathLength: 0, opacity: 0.2 }}
                   animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
                 />
+
+                {/* Animated Live Jetliner Flying Along the Active Route Arc */}
+                <motion.g
+                  key={`active-plane-${activeCircuit.id}`}
+                  initial={{
+                    x: flightSamples[0].x,
+                    y: flightSamples[0].y,
+                    rotate: flightSamples[0].angle,
+                    scale: 0.75,
+                    opacity: 0,
+                  }}
+                  animate={{
+                    x: flightSamples.map((p) => p.x),
+                    y: flightSamples.map((p) => p.y),
+                    rotate: flightSamples.map((p) => p.angle),
+                    scale: [0.8, 1.12, 1.12, 0.95],
+                    opacity: [0, 1, 1, 0.95],
+                  }}
+                  transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <JetlinerSvgGroup
+                    scale={0.68}
+                    fill="#110c0c"
+                    accent={activeCircuit.accent.base}
+                  />
+                </motion.g>
 
                 {/* Hub Marker (New Delhi Central Dispatch) */}
                 <g transform={`translate(${HUB_POINT.x}, ${HUB_POINT.y})`}>

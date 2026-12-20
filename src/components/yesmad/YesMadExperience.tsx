@@ -13,6 +13,7 @@ import { IndiaAtlasSection } from "./IndiaAtlasSection";
 import { InauguralGallery } from "./InauguralGallery";
 import { FoundingWaitlist } from "./FoundingWaitlist";
 import { EditorialFooter } from "./EditorialFooter";
+import { FlightCorridorDivider } from "./FlightCorridorDivider";
 
 export function YesMadExperience() {
   const [activeCircuit, setActiveCircuit] = useState<IndiaCircuit>(
@@ -65,6 +66,7 @@ export function YesMadExperience() {
             activeCircuit={activeCircuit}
             onSelectCircuit={setActiveCircuit}
           />
+          <FlightCorridorDivider />
           <FoundingWaitlist
             circuits={INDIA_CIRCUITS}
             activeCircuit={activeCircuit}

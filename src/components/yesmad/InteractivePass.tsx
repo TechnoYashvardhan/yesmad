@@ -13,6 +13,7 @@ import { ArrowUpRight } from "lucide-react";
 import { AnimateNumber, ScrambleText } from "@/components/motion-plus";
 import { IndiaCircuit } from "@/data/circuits";
 import { soundEngine } from "@/lib/sound";
+import { JetlinerVector } from "./MonumentVectors";
 
 interface InteractivePassProps {
   circuits: IndiaCircuit[];
@@ -156,16 +157,19 @@ export function InteractivePass({
                   style={{ borderColor: activeCircuit.accent.base }}
                 />
                 <div className="relative h-px flex-1 border-t border-dashed border-black/25">
-                  <motion.span
+                  <motion.div
                     key={activeCircuit.id}
-                    initial={{ left: "0%" }}
-                    animate={{ left: "50%" }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white px-1 font-mono text-[9px]"
-                    style={{ color: activeCircuit.accent.base }}
+                    initial={{ left: "10%", scale: 0.85 }}
+                    animate={{ left: ["10%", "84%", "50%"], scale: [0.85, 1.08, 1] }}
+                    transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white px-1.5"
+                    style={{ color: "#110c0c" }}
                   >
-                    ✈
-                  </motion.span>
+                    <JetlinerVector
+                      className="h-4 w-4"
+                      accent={activeCircuit.accent.base}
+                    />
+                  </motion.div>
                 </div>
                 <span className="h-1.5 w-1.5 rounded-full bg-[#fe0000]" />
               </div>
