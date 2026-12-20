@@ -136,13 +136,19 @@ export function FoundingWaitlist({
                           });
                         }
                       }}
-                      className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-all ${
+                      className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-all ${
                         selected
                           ? "border-white bg-white font-semibold text-[#fe0000] shadow-lg"
                           : "border-white/35 bg-transparent text-white hover:border-white hover:bg-white/10"
                       }`}
                     >
-                      {c.name} · {c.code}
+                      <span
+                        className="h-2 w-2 rounded-full border border-white/60"
+                        style={{ backgroundColor: c.accent.base }}
+                      />
+                      <span>
+                        {c.name} · {c.code}
+                      </span>
                     </button>
                   );
                 })}
@@ -165,8 +171,14 @@ export function FoundingWaitlist({
                 >
                   <div className="flex items-center justify-between border-b border-black/10 pb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#6b6363]">
                     <span>PASS APPLICATION</span>
-                    <span className="text-[#fe0000]">
-                      CIRCUIT · {activeCircuit.code}
+                    <span
+                      className="rounded-full px-3 py-1 font-semibold"
+                      style={{
+                        backgroundColor: activeCircuit.accent.pill,
+                        color: activeCircuit.accent.deep,
+                      }}
+                    >
+                      {activeCircuit.name.toUpperCase()} · {activeCircuit.code}
                     </span>
                   </div>
 

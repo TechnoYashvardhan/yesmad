@@ -24,29 +24,47 @@ export function HeroStage({
       id="top"
       className="editorial-grain relative overflow-hidden border-b border-black/10 bg-white pt-28 pb-16 md:pt-36 md:pb-24"
     >
-      {/* Subtle architectural Swiss hairline guides */}
+      {/* Subtle architectural Swiss hairline guides + active circuit ambient tint */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 mx-auto max-w-[1440px]"
       >
         <div className="absolute inset-y-0 left-10 hidden w-px bg-black/[0.04] md:block" />
         <div className="absolute inset-y-0 right-10 hidden w-px bg-black/[0.04] md:block" />
-        <div className="absolute top-28 right-12 h-72 w-72 rounded-full bg-[#fe0000]/[0.04] blur-3xl" />
+        <motion.div
+          animate={{ backgroundColor: activeCircuit.accent.pill }}
+          transition={{ duration: 0.7 }}
+          className="absolute top-24 right-8 h-80 w-80 rounded-full opacity-45 blur-3xl"
+        />
       </div>
 
       <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 md:px-10 lg:grid-cols-12 lg:gap-10">
         {/* Left Editorial Column */}
         <div className="lg:col-span-7">
-          {/* Clean Architectural Rule — No Generic "Coming Soon" Badge Above Motto */}
+          {/* Clean Architectural Rule + 4-Circuit Spectrum Dots */}
           <motion.div
             initial={{ opacity: 0, scaleX: 0 }}
             animate={{ opacity: 1, scaleX: 1 }}
             transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-8 flex origin-left items-center gap-4"
+            className="mb-8 flex origin-left flex-wrap items-center gap-4"
           >
             <span className="h-px w-12 bg-[#fe0000]" />
             <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#6b6363]">
               YESMAD INDIA · HOUSE OF CURATED PASSAGES
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              {circuits.map((c) => (
+                <span
+                  key={c.id}
+                  title={`${c.name} · ${c.accent.name}`}
+                  className="h-2 w-2 rounded-full transition-transform duration-300"
+                  style={{
+                    backgroundColor: c.accent.base,
+                    transform:
+                      c.id === activeCircuit.id ? "scale(1.35)" : "scale(1)",
+                  }}
+                />
+              ))}
             </span>
           </motion.div>
 
@@ -71,7 +89,7 @@ export function HeroStage({
             Every journey issued as a numbered collector’s passage.
           </motion.p>
 
-          {/* Bespoke Editorial Pre-Launch Dispatch Strip (Unique Coming Soon Framing) */}
+          {/* Bespoke Editorial Pre-Launch Dispatch Strip */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -80,7 +98,10 @@ export function HeroStage({
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="h-2 w-2 rotate-45 bg-[#fe0000]" />
+                <span
+                  className="h-2 w-2 rotate-45 transition-colors duration-300"
+                  style={{ backgroundColor: activeCircuit.accent.base }}
+                />
                 <span className="font-serif text-lg italic text-[#110c0c]">
                   Curtain rises{" "}
                   <span className="font-semibold text-[#fe0000]">
@@ -88,8 +109,14 @@ export function HeroStage({
                   </span>
                 </span>
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#6b6363]">
-                DOORS OPENING · PRIVATE PRE-RELEASE
+              <span
+                className="rounded-full px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.2em] transition-colors duration-300"
+                style={{
+                  backgroundColor: activeCircuit.accent.tint,
+                  color: activeCircuit.accent.deep,
+                }}
+              >
+                {activeCircuit.name.toUpperCase()} · {activeCircuit.accent.name.toUpperCase()}
               </span>
             </div>
           </motion.div>

@@ -115,15 +115,15 @@ export function IndiaAtlasSection({
                         d={loc.path}
                         fill={
                           isHighlighted
-                            ? "rgba(254, 0, 0, 0.08)"
+                            ? activeCircuit.accent.pill
                             : "#faf8f6"
                         }
                         stroke={
                           isHighlighted
-                            ? "#fe0000"
+                            ? activeCircuit.accent.base
                             : "rgba(17, 12, 12, 0.28)"
                         }
-                        strokeWidth={isHighlighted ? 1.35 : 0.75}
+                        strokeWidth={isHighlighted ? 1.45 : 0.75}
                         strokeLinejoin="round"
                         onClick={() => {
                           if (circuitMatch) {
@@ -132,7 +132,7 @@ export function IndiaAtlasSection({
                           }
                         }}
                         className={`transition-colors duration-300 ${
-                          circuitMatch ? "cursor-pointer hover:fill-[#fe0000]/10" : ""
+                          circuitMatch ? "cursor-pointer hover:opacity-90" : ""
                         }`}
                       >
                         <title>{loc.name}</title>
@@ -153,13 +153,13 @@ export function IndiaAtlasSection({
                   />
                 ))}
 
-                {/* Active Crimson Silk Route Arc */}
+                {/* Active Route Arc in Selected Circuit's Pigment */}
                 <motion.path
                   key={`active-route-${activeCircuit.id}`}
                   d={curveTo(activeCircuit.mapPoint)}
                   fill="none"
-                  stroke="#fe0000"
-                  strokeWidth="2.4"
+                  stroke={activeCircuit.accent.base}
+                  strokeWidth="2.5"
                   strokeLinecap="round"
                   initial={{ pathLength: 0, opacity: 0.2 }}
                   animate={{ pathLength: 1, opacity: 1 }}
@@ -204,7 +204,7 @@ export function IndiaAtlasSection({
                   </g>
                 ))}
 
-                {/* Flagship Edition 01 Interactive Pins */}
+                {/* Flagship Edition 01 Interactive Pins — Each in its Signature Pigment */}
                 {circuits.map((circuit) => {
                   const isActive = circuit.id === activeCircuit.id;
                   return (
@@ -221,8 +221,8 @@ export function IndiaAtlasSection({
                         <motion.circle
                           r="20"
                           fill="none"
-                          stroke="#fe0000"
-                          strokeWidth="1.4"
+                          stroke={circuit.accent.base}
+                          strokeWidth="1.6"
                           initial={{ scale: 0.6, opacity: 0.9 }}
                           animate={{ scale: 1.5, opacity: 0 }}
                           transition={{
@@ -235,16 +235,15 @@ export function IndiaAtlasSection({
                       <circle r="18" fill="transparent" />
                       <circle
                         r={isActive ? 8 : 6}
-                        fill={isActive ? "#fe0000" : "#ffffff"}
-                        stroke="#fe0000"
-                        strokeWidth="2.2"
+                        fill={isActive ? circuit.accent.base : "#ffffff"}
+                        stroke={circuit.accent.base}
+                        strokeWidth="2.4"
                       />
                       <text
                         x={circuit.id === "udaipur" ? -82 : 12}
                         y="4"
-                        className={`font-mono text-[11px] font-semibold tracking-[0.14em] ${
-                          isActive ? "fill-[#fe0000]" : "fill-[#110c0c]"
-                        }`}
+                        fill={isActive ? circuit.accent.deep : "#110c0c"}
+                        className="font-mono text-[11px] font-semibold tracking-[0.14em]"
                       >
                         {circuit.name.toUpperCase()}
                       </text>
@@ -304,17 +303,30 @@ export function IndiaAtlasSection({
                         soundEngine.playClick(500);
                         onSelectCircuit(c);
                       }}
+                      style={
+                        active
+                          ? {
+                              backgroundColor: c.accent.pill,
+                              color: c.accent.deep,
+                            }
+                          : undefined
+                      }
                       className={`relative cursor-pointer px-3 py-4 text-left transition-colors ${
                         active
-                          ? "bg-[#fe0000] text-white"
+                          ? ""
                           : "bg-white text-[#110c0c] hover:bg-[#faf8f6]"
                       }`}
                     >
                       <span
-                        className={`block font-mono text-[9px] tracking-[0.2em] ${
-                          active ? "text-white/80" : "text-[#6b6363]"
-                        }`}
+                        className="flex items-center gap-1.5 font-mono text-[9px] tracking-[0.2em]"
+                        style={{
+                          color: active ? c.accent.deep : "#6b6363",
+                        }}
                       >
+                        <span
+                          className="h-1.5 w-1.5 rounded-full"
+                          style={{ backgroundColor: c.accent.base }}
+                        />
                         ED. {c.edition}
                       </span>
                       <span className="mt-0.5 block truncate font-sans text-xs font-bold uppercase tracking-wide sm:text-sm">
@@ -344,15 +356,27 @@ export function IndiaAtlasSection({
                       sizes="(max-width: 768px) 100vw, 320px"
                       className="object-cover"
                     />
-                    <div className="absolute top-4 left-4 rounded-full bg-white/95 px-3 py-1 font-mono text-[10px] font-medium tracking-[0.18em] text-[#110c0c]">
+                    <div
+                      className="absolute top-4 left-4 rounded-full px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.18em]"
+                      style={{
+                        backgroundColor: activeCircuit.accent.pill,
+                        color: activeCircuit.accent.deep,
+                      }}
+                    >
                       {activeCircuit.code}
                     </div>
                   </div>
 
                   {/* Editorial Dossier Copy */}
-                  <div className="flex flex-col justify-between p-7 sm:col-span-7 md:p-8">
+                  <div
+                    className="flex flex-col justify-between p-7 sm:col-span-7 md:p-8"
+                    style={{ backgroundColor: activeCircuit.accent.tint }}
+                  >
                     <div>
-                      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#fe0000]">
+                      <div
+                        className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em]"
+                        style={{ color: activeCircuit.accent.deep }}
+                      >
                         <MapPin className="h-3.5 w-3.5" />
                         <span>{activeCircuit.region}</span>
                       </div>
@@ -360,11 +384,11 @@ export function IndiaAtlasSection({
                       <h3 className="mt-3 font-serif text-4xl font-semibold italic leading-tight text-[#110c0c]">
                         {activeCircuit.name}
                       </h3>
-                      <p className="mt-1 font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#6b6363]">
+                      <p className="mt-1 font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#524a4a]">
                         {activeCircuit.tagline}
                       </p>
 
-                      <p className="mt-4 text-sm leading-relaxed text-[#524a4a]">
+                      <p className="mt-4 text-sm leading-relaxed text-[#3a3333]">
                         {activeCircuit.description}
                       </p>
 
@@ -375,7 +399,12 @@ export function IndiaAtlasSection({
                             key={item}
                             className="flex items-center gap-2.5 font-mono text-[11px] text-[#110c0c]"
                           >
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#fe0000]" />
+                            <span
+                              className="h-1.5 w-1.5 rounded-full"
+                              style={{
+                                backgroundColor: activeCircuit.accent.base,
+                              }}
+                            />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -401,7 +430,7 @@ export function IndiaAtlasSection({
                           <AnimateNumber
                             value={activeCircuit.altitudeMeters}
                             suffix=" M"
-                            className="font-medium text-[#fe0000]"
+                            className="font-semibold text-[#110c0c]"
                           />
                         </div>
                       </div>
@@ -409,7 +438,7 @@ export function IndiaAtlasSection({
                       <a
                         href="#waitlist"
                         onClick={() => soundEngine.playClick(620)}
-                        className="mt-5 flex w-full items-center justify-between rounded-full border border-[#fe0000] bg-white px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#fe0000] transition-colors hover:bg-[#fe0000] hover:text-white"
+                        className="mt-5 flex w-full items-center justify-between rounded-full bg-[#fe0000] px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#d40000]"
                       >
                         <span>Request {activeCircuit.name} Pass</span>
                         <ArrowRight className="h-4 w-4" />

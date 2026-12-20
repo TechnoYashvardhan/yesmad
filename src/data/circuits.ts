@@ -1,3 +1,11 @@
+export interface CircuitAccent {
+  name: string;
+  base: string;
+  tint: string;
+  pill: string;
+  deep: string;
+}
+
 export interface IndiaCircuit {
   id: string;
   edition: string;
@@ -17,6 +25,7 @@ export interface IndiaCircuit {
   /** Exact SVG coordinates inside @svg-maps/india viewBox "0 0 612 696" */
   mapPoint: { x: number; y: number };
   highlights: string[];
+  accent: CircuitAccent;
 }
 
 export interface BeaconNode {
@@ -55,6 +64,13 @@ export const INDIA_CIRCUITS: IndiaCircuit[] = [
       "City Palace Archive Access",
       "Bespoke Mewar Dining",
     ],
+    accent: {
+      name: "Royal Saffron",
+      base: "#E88B00",
+      tint: "#FDF5E8",
+      pill: "#FAE8CD",
+      deep: "#8E5605",
+    },
   },
   {
     id: "ladakh",
@@ -81,6 +97,13 @@ export const INDIA_CIRCUITS: IndiaCircuit[] = [
       "Pangong Private Ridge",
       "High-Altitude Concierge",
     ],
+    accent: {
+      name: "Glacier Cobalt",
+      base: "#1D4ED8",
+      tint: "#EBEFFB",
+      pill: "#D2DCF7",
+      deep: "#183282",
+    },
   },
   {
     id: "kerala",
@@ -107,6 +130,13 @@ export const INDIA_CIRCUITS: IndiaCircuit[] = [
       "Malabar Chef-in-Residence",
       "Sunrise Canal Embarkation",
     ],
+    accent: {
+      name: "Malabar Emerald",
+      base: "#0D7C66",
+      tint: "#E9F3F1",
+      pill: "#CFE5E1",
+      deep: "#0F4D40",
+    },
   },
   {
     id: "jaipur",
@@ -133,6 +163,13 @@ export const INDIA_CIRCUITS: IndiaCircuit[] = [
       "Royal Atelier Studio Visit",
       "Private Heritage Rail",
     ],
+    accent: {
+      name: "Jaipur Terracotta",
+      base: "#D95D39",
+      tint: "#FCF0ED",
+      pill: "#F7DFD8",
+      deep: "#853B26",
+    },
   },
 ];
 

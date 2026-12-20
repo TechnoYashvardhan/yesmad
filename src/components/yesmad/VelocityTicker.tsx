@@ -39,15 +39,15 @@ export function VelocityTicker() {
         />
       </div>
 
-      {/* Crisp White Editorial Sub-band */}
-      <div className="border-b border-black/10 bg-[#faf8f6] py-2.5 text-[#110c0c]">
+      {/* Warm Ivory-Sand Editorial Sub-band */}
+      <div className="border-b border-black/10 bg-[#FDF5E8] py-2.5 text-[#8E5605]">
         <Ticker
           items={SECONDARY_ITEMS}
           baseVelocity={1.6}
           reverse
-          itemClassName="font-mono text-[10px] font-medium tracking-[0.24em] uppercase text-[#6b6363]"
+          itemClassName="font-mono text-[10px] font-semibold tracking-[0.24em] uppercase text-[#8E5605]"
           separator={
-            <span className="mx-7 inline-block h-1 w-1 rounded-full bg-[#fe0000]" />
+            <span className="mx-7 inline-block h-1.5 w-1.5 rounded-full bg-[#E88B00]" />
           }
         />
       </div>

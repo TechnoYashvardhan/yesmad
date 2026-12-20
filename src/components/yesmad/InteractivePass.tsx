@@ -116,15 +116,21 @@ export function InteractivePass({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
                 <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-white">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/85">
                       {activeCircuit.region}
                     </p>
                     <h3 className="font-serif text-3xl font-semibold italic leading-none">
                       {activeCircuit.name}
                     </h3>
                   </div>
-                  <span className="rounded-full bg-[#fe0000] px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] text-white">
-                    EDITION 01
+                  <span
+                    className="rounded-full px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.18em]"
+                    style={{
+                      backgroundColor: activeCircuit.accent.pill,
+                      color: activeCircuit.accent.deep,
+                    }}
+                  >
+                    EDITION {activeCircuit.edition}
                   </span>
                 </div>
               </motion.div>
@@ -144,14 +150,18 @@ export function InteractivePass({
               </div>
 
               <div className="flex flex-1 items-center gap-2 px-4">
-                <span className="h-1.5 w-1.5 rounded-full border border-[#fe0000]" />
+                <span
+                  className="h-1.5 w-1.5 rounded-full border transition-colors duration-300"
+                  style={{ borderColor: activeCircuit.accent.base }}
+                />
                 <div className="relative h-px flex-1 border-t border-dashed border-black/25">
                   <motion.span
                     key={activeCircuit.id}
                     initial={{ left: "0%" }}
                     animate={{ left: "50%" }}
                     transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white px-1 font-mono text-[9px] text-[#fe0000]"
+                    className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white px-1 font-mono text-[9px]"
+                    style={{ color: activeCircuit.accent.base }}
                   >
                     ✈
                   </motion.span>
@@ -201,15 +211,27 @@ export function InteractivePass({
 
           {/* Perforated Tear Line */}
           <div className="relative flex items-center px-4">
-            <span className="-ml-6 h-5 w-5 rounded-full border border-black/10 bg-[#faf8f6]" />
+            <span
+              className="-ml-6 h-5 w-5 rounded-full border border-black/10 transition-colors duration-300"
+              style={{ backgroundColor: activeCircuit.accent.tint }}
+            />
             <div className="mx-2 h-px flex-1 border-t border-dashed border-black/20" />
-            <span className="-mr-6 h-5 w-5 rounded-full border border-black/10 bg-[#faf8f6]" />
+            <span
+              className="-mr-6 h-5 w-5 rounded-full border border-black/10 transition-colors duration-300"
+              style={{ backgroundColor: activeCircuit.accent.tint }}
+            />
           </div>
 
           {/* Stub Footer with Barcode & Coordinates */}
-          <div className="flex items-center justify-between bg-[#faf8f6] px-6 py-3.5">
+          <div
+            className="flex items-center justify-between px-6 py-3.5 transition-colors duration-300"
+            style={{ backgroundColor: activeCircuit.accent.tint }}
+          >
             <div>
-              <span className="block font-mono text-[9px] uppercase tracking-[0.2em] text-[#6b6363]">
+              <span
+                className="block font-mono text-[9px] uppercase tracking-[0.2em]"
+                style={{ color: activeCircuit.accent.deep }}
+              >
                 COORDINATES
               </span>
               <ScrambleText
@@ -220,7 +242,11 @@ export function InteractivePass({
             <a
               href="#atlas"
               onClick={() => soundEngine.playClick(580)}
-              className="inline-flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#fe0000] transition-transform hover:translate-x-0.5"
+              className="inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] transition-transform hover:translate-x-0.5"
+              style={{
+                backgroundColor: activeCircuit.accent.pill,
+                color: activeCircuit.accent.deep,
+              }}
             >
               <span>INSPECT</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -241,12 +267,25 @@ export function InteractivePass({
                 soundEngine.playClick(490);
                 onSelectCircuit(circuit);
               }}
-              className={`relative flex-1 rounded-full border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition-all ${
+              style={
                 isActive
-                  ? "border-[#fe0000] bg-[#fe0000] text-white shadow-[0_6px_18px_rgba(254,0,0,0.25)]"
-                  : "border-black/12 bg-white text-[#110c0c] hover:border-[#fe0000]/50 hover:text-[#fe0000]"
+                  ? {
+                      backgroundColor: circuit.accent.pill,
+                      color: circuit.accent.deep,
+                      borderColor: circuit.accent.base,
+                    }
+                  : undefined
+              }
+              className={`relative flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] transition-all ${
+                isActive
+                  ? "shadow-sm"
+                  : "border-black/12 bg-white text-[#110c0c] hover:border-black/30"
               }`}
             >
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: circuit.accent.base }}
+              />
               <span>
                 {circuit.edition} · {circuit.code}
               </span>

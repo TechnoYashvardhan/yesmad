@@ -96,17 +96,29 @@ export function InauguralGallery({
 
                     {/* Top Plate Meta */}
                     <div className="absolute inset-x-5 top-5 flex items-center justify-between">
-                      <span className="rounded-full bg-white/95 px-3.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#110c0c]">
+                      <span
+                        className="rounded-full px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em]"
+                        style={{
+                          backgroundColor: circuit.accent.pill,
+                          color: circuit.accent.deep,
+                        }}
+                      >
                         PLATE {circuit.edition} · {circuit.code}
                       </span>
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#fe0000] text-white opacity-90 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
+                      <span
+                        className="flex h-9 w-9 items-center justify-center rounded-full opacity-95 shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12"
+                        style={{
+                          backgroundColor: circuit.accent.pill,
+                          color: circuit.accent.deep,
+                        }}
+                      >
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
 
                     {/* Bottom Plate Title */}
                     <div className="absolute inset-x-6 bottom-6 text-white">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/80">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/85">
                         {circuit.region} · {circuit.seasonWindow}
                       </span>
                       <h3 className="mt-1 font-serif text-4xl font-semibold italic leading-none md:text-5xl">
@@ -115,17 +127,29 @@ export function InauguralGallery({
                     </div>
                   </div>
 
-                  {/* Crisp White Editorial Caption Strip */}
-                  <div className="flex items-center justify-between bg-white px-6 py-4">
+                  {/* Tinted Editorial Caption Strip */}
+                  <div
+                    className="flex items-center justify-between px-6 py-4"
+                    style={{ backgroundColor: circuit.accent.tint }}
+                  >
                     <div>
-                      <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#110c0c]">
+                      <p className="font-sans text-xs font-bold uppercase tracking-[0.12em] text-[#110c0c]">
                         {circuit.tagline}
                       </p>
-                      <p className="mt-0.5 font-mono text-[10px] text-[#6b6363]">
+                      <p
+                        className="mt-0.5 font-mono text-[10px]"
+                        style={{ color: circuit.accent.deep }}
+                      >
                         {circuit.curatorNote}
                       </p>
                     </div>
-                    <span className="ml-4 shrink-0 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#fe0000]">
+                    <span
+                      className="ml-4 shrink-0 rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em]"
+                      style={{
+                        backgroundColor: circuit.accent.pill,
+                        color: circuit.accent.deep,
+                      }}
+                    >
                       {circuit.passAllocation} PASSES
                     </span>
                   </div>
